@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "l2a-author"
+version = "0.3.0"
+description = "100% Agent-native, zero-GUI 2D puppet mathematical rigging engine & .l2a compiler."
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "opencv-python>=4.9",
+    "Pillow>=10.0",
+    "psd-tools>=1.9",
+]
+
+[project.scripts]
+l2a-author = "l2a_author.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["l2a_author*", "l2a_math*"]

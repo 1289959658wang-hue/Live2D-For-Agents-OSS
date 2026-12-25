@@ -1,0 +1,16 @@
+[package]
+name = "l2a-daemon"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+image.workspace = true
+l2a-core = { path = "../l2a-core" }
+l2a-gpu = { path = "../l2a-gpu" }
+rosc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+wgpu.workspace = true
+winit.workspace = true

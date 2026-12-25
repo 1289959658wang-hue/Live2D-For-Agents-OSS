@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Live2D-For-Agents Runtime JSON-RPC 2.0 Control Protocol",
+  "version": "1.0.0",
+  "transports": ["stdio", "tcp://127.0.0.1:23100"],
+  "methods": {
+    "scene.spawn": {
+      "description": "Load a .l2a bundle and spawn an independent model instance in its own dedicated OS window (default window_id = instance_id) with isolated ParameterBus & physics.",
+      "params": {
+        "instance_id": "string (unique)",
+        "model_path": "string (path to .l2a)",
+        "window_id": "optional string (defaults to instance_id -> 1 window per model!)",
+        "window": { "x": "optional f32", "y": "optional f32", "width": "optional f32", "height": "optional f32", "bg_rgba": "optional [u8,u8,u8,u8]", "title": "optional string" },
+        "transform": { "x": "f32 (NDC -1..1)", "y": "f32", "scale": "f32 (>0)", "rotation_deg": "f32", "z_order": "i32" },
+        "sources": "array of SourceBinding specs (builtin_idle | tcp_jsonl | udp_stream | osc_vmc | rpc_channel)"
+      }
+    },
+    "scene.despawn": { "params": { "instance_id": "string" } },
+    "scene.reload": { "params": { "instance_id": "string", "model_path": "optional string" } },
+    "scene.set_transform": {
+      "description": "Smoothly animate a model's viewport transform with zero jump.",
+      "params": { "instance_id": "string", "x": "optional f32", "y": "optional f32", "scale": "optional f32", "rotation_deg": "optional f32", "z_order": "optional i32", "smooth_tau_ms": "optional f32 (default 65)" }
+    },
+    "scene.list": { "params": {} },
+    "window.list": {
+      "description": "List all active OS viewport windows, their smooth positions/sizes, backgrounds, and bound models.",
+      "params": {}
+    },
+    "window.configure": {
+      "description": "Smoothly move/resize/restyle a specific model window without jump.",
+      "params": { "window_id": "string", "x": "optional f32", "y": "optional f32", "width": "optional f32", "height": "optional f32", "bg_rgba": "optional [u8,u8,u8,u8]", "title": "optional string", "smooth_tau_ms": "optional f32 (default 55)" }
+    },
+    "source.bind": {
+      "description": "Attach an independent parameter source channel strictly to one model instance.",
+      "params": {
+        "instance_id": "string",
+        "source_id": "string",
+        "kind": "builtin_idle | tcp_jsonl | udp_stream | osc_vmc | rpc_channel",
+        "bind_addr": "optional string (e.g. '127.0.0.1:23101')",
+        "priority": "i32 (higher wins on override)",
+        "mode": "override | add | multiply",
+        "weight": "f32 (0..1)",
+        "smoothing_ms": "f32",
+        "ttl_ms": "optional u64",
+        "param_filter": "optional string[]",
+        "seed": "optional u64 (for builtin_idle)"
+      }
+    },
+    "source.unbind": { "params": { "instance_id": "string", "source_id": "string" } },
+    "source.list": { "params": { "instance_id": "string" } },
+    "param.set": {
+      "description": "Push parameter values to a specific model instance's rpc_channel source.",
+      "params": { "instance_id": "string", "source_id": "optional string (default 'agent_rpc')", "params": "Record<string, f32>", "ttl_ms": "optional u64" }
+    },
+    "expr.set": { "params": { "instance_id": "string", "name": "string", "weight": "f32", "fade_ms": "optional f32" } },
+    "inspect.render": {
+      "description": "GPU-accelerated offscreen diagnostic render returning PNG path + exact metrics.",
+      "params": {
+        "instance_id": "optional string (omit to render full scene)",
+        "pose_params": "optional Record<string, f32>",
+        "mode": "beauty | wireframe | xray | layer_owner | magenta_stress | 400pct_zoom",
+        "gt_image_path": "optional string (for xray metrics)",
+        "width": "u32 (default 1024)",
+        "height": "u32 (default 1024)",
+        "out_png": "string"
+      }
+    },
+    "daemon.stats": { "params": {} }
+  }
+}

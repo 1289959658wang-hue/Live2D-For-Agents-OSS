@@ -1,0 +1,81 @@
+{
+  "models": [
+    {
+      "instance_id": "avatar_left",
+      "window_id": "avatar_left",
+      "model_path": "build/avatar_a.l2a",
+      "window": {
+        "x": 100,
+        "y": 70,
+        "width": 560,
+        "height": 820,
+        "bg_rgba": [24, 26, 32, 255],
+        "title": "Avatar Left — TCP JSONL + Idle"
+      },
+      "transform": { "x": 0.0, "y": 0.0, "scale": 0.96, "rotation_deg": 0.0, "z_order": 0 },
+      "sources": [
+        {
+          "source_id": "idle_left",
+          "kind": "builtin_idle",
+          "priority": 10,
+          "mode": "override",
+          "weight": 1.0,
+          "smoothing_ms": 80.0,
+          "seed": 101
+        },
+        {
+          "source_id": "agent_tcp",
+          "kind": "tcp_jsonl",
+          "bind_addr": "127.0.0.1:23101",
+          "priority": 80,
+          "mode": "override",
+          "weight": 1.0,
+          "smoothing_ms": 35.0
+        }
+      ]
+    },
+    {
+      "instance_id": "avatar_right",
+      "window_id": "avatar_right",
+      "model_path": "build/avatar_b.l2a",
+      "window": {
+        "x": 700,
+        "y": 70,
+        "width": 560,
+        "height": 820,
+        "bg_rgba": [30, 26, 38, 255],
+        "title": "Avatar Right — UDP + OSC/VMC + Idle"
+      },
+      "transform": { "x": 0.0, "y": 0.0, "scale": 0.96, "rotation_deg": 0.0, "z_order": 0 },
+      "sources": [
+        {
+          "source_id": "idle_right",
+          "kind": "builtin_idle",
+          "priority": 10,
+          "mode": "override",
+          "weight": 1.0,
+          "smoothing_ms": 80.0,
+          "seed": 909
+        },
+        {
+          "source_id": "udp_driver",
+          "kind": "udp_stream",
+          "bind_addr": "127.0.0.1:23102",
+          "priority": 70,
+          "mode": "override",
+          "weight": 1.0,
+          "smoothing_ms": 30.0
+        },
+        {
+          "source_id": "osc_tracker",
+          "kind": "osc_vmc",
+          "bind_addr": "127.0.0.1:23103",
+          "priority": 85,
+          "mode": "override",
+          "weight": 1.0,
+          "smoothing_ms": 25.0
+        }
+      ]
+    }
+  ]
+}

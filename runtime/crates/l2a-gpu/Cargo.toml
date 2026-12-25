@@ -1,0 +1,13 @@
+[package]
+name = "l2a-gpu"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+image.workspace = true
+l2a-core = { path = "../l2a-core" }
+pollster.workspace = true
+serde.workspace = true
+wgpu.workspace = true

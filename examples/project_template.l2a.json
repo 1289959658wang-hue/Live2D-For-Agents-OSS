@@ -1,0 +1,11 @@
+{
+  "schema": "l2a-project/1.0",
+  "model_id": "sample_character",
+  "source_psd": "psd/Sample_Studio_v1_5760x8448.psd",
+  "bezier_npz": "local_models/sample_character/bezier_9keyforms.npz",
+  "physics_json": null,
+  "work_scale": 0.25,
+  "atlas_size": 4096,
+  "atlas_pad": 10,
+  "layer_overrides": {}
+}
